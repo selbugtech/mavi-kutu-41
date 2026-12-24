@@ -18,7 +18,7 @@ const I = {
   ara: ik('M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16.200 16.200 21 21'), oynat: ik('M8 5v14l11-7z', 1), dur: ik('M7 5h4v14H7zM13 5h4v14h-4z', 1), yildiz: ik('M12 2.500l2.900 6.200 6.800.8-5 4.700 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.700 6.800-.8z', 1),
   suz: ik('M4 6h16M7 12h10M10 18h4'), kapat: ik('M6 6l12 12M18 6 6 18'), sag: ik('M9 5l7 7-7 7'), sol: ik('M15 5l-7 7 7 7'), gonder: ik('M4 12 20 4l-5 16-3.500-6.500z'), arti: ik('M12 5v14M5 12h14'), tik: ik('M5 12.500l4.500 4.500L19 7')
 };
-const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#7c4dff" d="M9 4h22a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6H20l-9 6v-6H9a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z"/><path fill="none" stroke="#fff" stroke-width="3.200" stroke-linecap="round" d="M13 13v4M27 13v4M12.500 22q7.500 6 15 0"/></svg>';
+const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><path style="fill:var(--m)" d="M9 4h22a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6H20l-9 6v-6H9a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z"/><path fill="none" style="stroke:var(--mt)" stroke-width="3.200" stroke-linecap="round" d="M13 13v4M27 13v4M12.500 22q7.500 6 15 0"/></svg>';
 
 /* ---------- Kapak çizimleri ---------- */
 const SAHNE = {
@@ -67,15 +67,30 @@ document.addEventListener('click', e => {
   speechSynthesis.speak(u);
 });
 
+/* ---------- Vurgu rengi ---------- */
+const RENK = { mor: ['Mor', '#7443f0'], mavi: ['Mavi', '#2563eb'], turkuaz: ['Turkuaz', '#14c8c0'], yesil: ['Yeşil', '#35d07f'], pembe: ['Pembe', '#cf2a7d'], kirmizi: ['Kırmızı', '#d92f3f'], turuncu: ['Turuncu', '#ff9a2e'] };
+const renkSimdi = () => RENK[document.documentElement.dataset.renk] ? document.documentElement.dataset.renk : 'mor';
+function renkYaz() {
+  const k = renkSimdi(), d = $('.renkd');
+  $$('.renkler button').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === k));
+  d.style.setProperty('--n', RENK[k][1]); $('span', d).textContent = RENK[k][0];
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-r],.renkd'); if (!b) return;
+  const l = Object.keys(RENK), k = b.dataset.r || l[(l.indexOf(renkSimdi()) + 1) % l.length];
+  document.documentElement.dataset.renk = k; yaz('renk', k); renkYaz();
+});
+
 /* ---------- Çerçeve ---------- */
 function cerceve() {
   const s = document.body.dataset.sayfa, uye = oku('uye', false), n = oku('siparis', []).length;
   const m = [['index.html', 'Keşfet', I.ev, 'ana'], ['hizmet.html', 'Oyuncular', I.oyuncu, 'hizmet'], ['mesajlar.html', 'Mesajlar', I.mesaj, 'mesaj'], ['siparisler.html', 'Siparişler', I.siparis, 'siparis'], ['dosty-ol.html', 'Dosty ol', I.kazan, 'ol']];
   const bag = ([y, a, i, k]) => `<a href="${y}"${s === k ? ' aria-current="page"' : ''}>${i}<span>${a}${k === 'siparis' && n ? `<em>${n}</em>` : ''}</span></a>`;
   $('#yan').innerHTML = `<a class="logo" href="index.html">${LOGO}dosty</a><nav aria-label="Ana menü">${m.map(bag).join('')}</nav><div class="hizli"><h2>Oyunlar</h2>${['valorant', 'lol', 'cs2', 'pubg', 'minecraft'].map(h => `<a href="hizmet.html?h=${h}"${parametre.get('h') === h && s === 'hizmet' ? ' aria-current="page"' : ''}><span class="mini">${kapak(h)}</span>${HIZMET[h].ad}</a>`).join('')}</div>`;
-  $('#ust').innerHTML = `<a class="logo" href="index.html">${LOGO}dosty</a><form class="arama" action="hizmet.html" role="search">${I.ara}<input type="search" name="ara" aria-label="Oyun ya da oyuncu ara" placeholder="Oyun ya da oyuncu ara" value="${esc(parametre.get('ara') || '')}"></form><div class="sagd"><a class="btn sade genisekran" href="dosty-ol.html">Dosty ol</a>${uye ? '<button type="button" class="btn sade" id="cik">Örnek hesap, çık</button>' : '<a class="btn" href="giris.html">Giriş yap</a>'}</div>`;
+  $('#ust').innerHTML = `<a class="logo" href="index.html">${LOGO}dosty</a><form class="arama" action="hizmet.html" role="search">${I.ara}<input type="search" name="ara" aria-label="Oyun ya da oyuncu ara" placeholder="Oyun ya da oyuncu ara" value="${esc(parametre.get('ara') || '')}"></form><div class="sagd"><div class="renkler" role="group" aria-label="Vurgu rengi">${Object.entries(RENK).map(([k, [a, n]]) => `<button type="button" data-r="${k}" title="${a}" aria-label="${a}" style="--n:${n}"><i></i></button>`).join('')}</div><button type="button" class="btn sade renkd" title="Sonraki renk"><i></i><span></span></button><a class="btn sade genisekran" href="dosty-ol.html">Dosty ol</a>${uye ? '<button type="button" class="btn sade" id="cik">Örnek hesap, çık</button>' : '<a class="btn" href="giris.html">Giriş yap</a>'}</div>`;
   $('#alt').innerHTML = `<p>dosty bir prototiptir. Oyuncular, fiyatlar ve yorumlar örnektir; fotoğraflardaki kişilerin siteyle ilgisi yoktur. Ödeme alınmaz. 18 yaş ve üzeri içindir.</p><p>Fotoğraflar Unsplash, çizim avatarlar DiceBear Lorelei (CC0). Oyun adları sahiplerinin markasıdır.</p>`;
   $('#mob').innerHTML = m.map(bag).join('');
+  renkYaz();
   const c = $('#cik'); if (c) c.onclick = () => { yaz('uye', false); cerceve(); };
 }
 const kaydirmali = (baslik, ic, tumu = '') => `<section class="bol"><div class="bbas"><h2>${baslik}</h2>${tumu}</div>${ic}</section>`;
