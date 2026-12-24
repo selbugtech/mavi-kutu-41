@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1b36d1">
+<title>Deste | Takımın eksikse kart çek</title>
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sansita-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body data-sayfa="ana">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header id="ust"></header>
+<main id="icerik">
+<section class="giris">
+<h1>Takımın eksikse kart çek</h1>
+<p class="lafi">Oyununu seç, sana uyan üç oyuncu çıksın. Beğendiğinle saatini ayarla, birlikte girin.</p>
+<form id="cek">
+<label>Oyun<select name="oyun"></select></label>
+<label>Hava<select name="tarz"><option value="">Fark etmez</option><option value="rahat">Kafa dağıtmalık</option><option value="ciddi">Rank kasmalık</option><option value="ogretici">Öğreten biri</option></select></label>
+<label>Saatlik bütçe<select name="butce"><option value="">Fark etmez</option><option value="120">120 ₺ altı</option><option value="180">180 ₺ altı</option><option value="250">250 ₺ altı</option></select></label>
+<button class="dugme">Kart çek</button>
+</form>
+<p id="durum" role="status"></p>
+<div id="sahne" class="sahne"></div>
+</section>
+<section class="paketbolum"><div class="kap"><h2>Hangi paketi açıyorsun?</h2><p class="lafi">Her paket bir oyun. İçinden o oyunu gerçekten oynayanlar çıkar.</p></div><ul id="paketler"></ul></section>
+<section class="oku"><div class="kap"><h2>Kart nasıl okunur?</h2><div class="okuic"><dl class="sol"><div><dt>Numarası</dt><dd>Her oyuncunun tek numarası var. Arkadaşına “041’i çek” de, listede aratıp bulsun.</dd></div><div><dt>Rütbesi</dt><dd>Oyunu ve güncel rütbesi. Neyle karşılaşacağını baştan bilirsin.</dd></div></dl><div id="ornek"></div><dl class="sagd"><div><dt>Parlıyorsa boşta</dt><dd>Folyolu kart şu an müsait demek. Mat kart seansta, ileri bir saat seçebilirsin.</dd></div><div><dt>Fiyatı</dt><dd>Bir saatlik ücret, kartın üstünde. Yazışmadan önce ne ödeyeceğini görürsün.</dd></div></dl></div></div></section>
+<section class="kural"><div class="kap"><h2>Masanın kuralları</h2><ul><li><strong>Para seans bitince geçer.</strong> Oyuncu gelmezse ücret sana döner.</li><li><strong>Konuşma sitede kalır.</strong> Sesli oda burada açılır, kimse numara ya da başka hesap istemez.</li><li><strong>Flört uygulaması değil.</strong> Rahatsız eden tek dokunuşla bildirilir, kartı desteden çıkar.</li></ul><p class="ince">Planlanan kurallar. Prototipte ödeme ve sesli oda çalışmaz.</p></div></section>
+<section class="katil"><div class="kap"><div><h2>Senin kartın nasıl olurdu?</h2><p>Saçını, oyununu, saat ücretini seç. Kartın gözünün önünde basılsın, ayda ne kazanabileceğini gör.</p><a class="dugme koyud" href="kartini-yap.html">Kartını yap</a></div><div id="yapkart"></div></div></section>
+</main>
+<footer id="altlik"></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
